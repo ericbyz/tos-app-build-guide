@@ -4,6 +4,7 @@
 > 自包含,可直接作为每波新应用的开工手册。
 > 详细规范:`docs/tos-guide/tos-app-pkg-tools/TOS 7 Application Development Guide/`(20 章)。
 > 参考手感仓:`tos-app-dufs`(单二进制模板)、`tos-app-homebridge`(最新,含 unpack_check 增强 + lang 端口回归检查)、`tos-app-frp`(双二进制 + config 模板种子)。
+> 本手册仓随附工具:`tools/tdp_submit.py`(开发者平台提交)+ `template/scripts/`(打包脚本模板,来源与适配点见 `template/README.md`)。
 
 ---
 
@@ -78,6 +79,9 @@ tos-app-<app>/
 │   └── unpack_check.py 按 app 裁剪(静态包跳过 ELF 检查,改验入口文件存在)
 └── build/output/               # 产物:<app>_<platform>.deb + .sha256
 ```
+
+> 上表 `scripts/*` 的可运行模板随本手册仓提供:`template/scripts/`
+> (取自 tos-app-homebridge / tos-app-frp,哪些通用、哪些每应用要改,见 `template/README.md`)。
 
 ---
 
@@ -163,7 +167,7 @@ gh release create <tag> build/output/<app>_x86_64.deb build/output/<app>_x86_64.
 ```
 命名建议:`<app>_<arch>.deb`(平台自动从 Release 拉取,无需手动上传到平台)。
 
-### 8.2 开发者平台(工具:`tools/tdp_submit.py`,token 在 `~/.tdp_curlrc`)
+### 8.2 开发者平台(工具:本仓 `tools/tdp_submit.py`,token 在 `~/.tdp_curlrc`)
 ```bash
 python tdp_submit.py apps                       # 列出现有应用实体
 python tdp_submit.py ensure-apps gatus frp      # 创建缺失实体(deb, 双架构各一)
